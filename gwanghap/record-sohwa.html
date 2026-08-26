@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>탐구 기록 · 소화와 순환</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .chk{display:block;margin:6px 0;font-weight:500;font-size:.93rem}
+  .tabs{display:flex;gap:8px;margin:14px 0 0}
+  .tabs button{flex:1;background:var(--bg);color:var(--main);border:1px solid var(--line);font-size:.92rem;padding:10px 6px}
+  .tabs button.on{background:var(--main);color:#fff;border-color:var(--main)}
+  section.lab{display:none}
+  section.lab.on{display:block}
+  table.rec{width:100%;border-collapse:collapse;font-size:.84rem}
+  table.rec th,table.rec td{border:1px solid var(--line);padding:4px}
+  table.rec th{background:#eaf1fb;color:var(--main);font-size:.78rem;padding:6px 4px}
+  table.rec td{padding:2px}
+  table.rec input{border:none;padding:7px 4px;font-size:.9rem;text-align:center;width:100%}
+  table.rec input:focus{outline:2px solid var(--main);outline-offset:-2px}
+  table.rec td.lab{background:#f7f9fc;font-weight:600;text-align:center;font-size:.84rem;padding:6px 4px}
+  .scroll{overflow-x:auto}
+  .hint{background:#eaf1fb;border-radius:8px;padding:10px 12px;font-size:.83rem;line-height:1.7;color:#345}
+  .summary-out{white-space:pre-wrap;background:#f7f9fc;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:.82rem;margin-top:10px;display:none}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>탐구 기록 · 소화와 순환</h1>
+  <p>Ⅵ. 동물과 에너지 · 1. 소화와 순환 · 2차시 / 4차시 · <a href="index.html" style="color:#cfe3ff">목록으로</a></p>
+</div></header>
+
+<div class="wrap">
+  <div class="card">
+    <h2>모둠 · 학생 정보</h2>
+    <div class="row">
+      <div><label for="sid">학번 (예: 20203)</label><input type="text" id="sid" inputmode="numeric"></div>
+      <div><label for="sname">이름</label><input type="text" id="sname"></div>
+    </div>
+    <label for="group" style="margin-top:8px">모둠</label>
+    <input type="text" id="group" placeholder="예: 3모둠">
+    <div class="tabs">
+      <button type="button" id="tabA" class="on" onclick="showLab('A')">2차시 · 영양소 검출</button>
+      <button type="button" id="tabB" onclick="showLab('B')">4차시 · 침의 소화 작용</button>
+    </div>
+  </div>
+
+  <!-- ───── 2차시 · 영양소 검출 ───── -->
+  <section class="lab on" id="labA">
+    <div class="card">
+      <h2>① 예상하기</h2>
+      <p class="note">검사할 음식물에 어떤 영양소가 들어 있을지, 그렇게 생각한 근거와 함께 먼저 써 봅니다.</p>
+      <label for="predict">예상과 근거</label>
+      <textarea id="predict" placeholder="예: 어묵은 생선으로 만들었으므로 단백질이 들어 있을 것이다. 튀겨서 만들었다면 지방도 들어 있을 것이다."></textarea>
+    </div>
+
+    <div class="card">
+      <h2>② 검출 결과</h2>
+      <p class="note">각 칸에 색깔 변화를 씁니다. 변화가 없으면 ‘변화 없음’이라고 씁니다.</p>
+      <div class="scroll">
+        <table class="rec" id="tblA">
+          <tr>
+            <th style="width:22%">음식물</th>
+            <th>아이오딘 반응<br><span style="font-weight:400">(녹말)</span></th>
+            <th>뷰렛 반응<br><span style="font-weight:400">(단백질)</span></th>
+            <th>수단 Ⅲ 반응<br><span style="font-weight:400">(지방)</span></th>
+            <th>베네딕트 반응<br><span style="font-weight:400">(당)</span></th>
+          </tr>
+        </table>
+      </div>
+      <div class="hint" style="margin-top:10px">
+        연한 갈색 → 청람색 = 녹말 · 푸른색 → 보라색 = 단백질 · 붉은색 → 선홍색 = 지방 · 푸른색 → 황적색 = 당
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>③ 결론과 해석</h2>
+      <label for="concA">음식물별로 들어 있는 영양소</label>
+      <textarea id="concA" placeholder="예: 떡 — 녹말 / 달걀흰자 — 단백질 / 어묵 — 녹말, 단백질, 지방, 당 …"></textarea>
+      <label for="diffA" style="margin-top:8px">예상과 결과가 달랐던 부분이 있다면, 그 까닭으로 생각되는 것</label>
+      <textarea id="diffA" placeholder="예: 어묵에서 단백질이 검출되지 않았는데, 생선 함량이 낮은 제품이어서일 수 있다."></textarea>
+      <label for="varA" style="margin-top:8px">모둠마다 색깔이 조금씩 달랐던 까닭</label>
+      <textarea id="varA" placeholder="예: 영양소의 양, 떨어뜨린 시약의 양, 희석 정도, 중탕 시간과 온도가 달랐기 때문이다."></textarea>
+    </div>
+
+    <div class="card">
+      <h2>안전 확인</h2>
+      <label class="chk"><input type="checkbox" class="safeA"> 검출 용액이 피부에 묻지 않도록 주의했고, 묻었을 때는 즉시 흐르는 물에 씻었습니다.</label>
+      <label class="chk"><input type="checkbox" class="safeA"> 베네딕트 반응은 직접 가열하지 않고 중탕했으며, 내열 장갑을 착용했습니다.</label>
+      <label class="chk"><input type="checkbox" class="safeA"> 스포이트를 구분해 사용하여 시약이 서로 섞이지 않게 했습니다.</label>
+    </div>
+  </section>
+
+  <!-- ───── 4차시 · 침의 소화 작용 ───── -->
+  <section class="lab" id="labB">
+    <div class="card">
+      <h2>① 탐구 설계</h2>
+      <div class="row">
+        <div><label for="tubeA">시험관 A에 넣은 것</label><input type="text" id="tubeA" placeholder="예: 묽은 녹말 용액 + 증류수"></div>
+        <div><label for="tubeB">시험관 B에 넣은 것</label><input type="text" id="tubeB" placeholder="예: 묽은 녹말 용액 + 침"></div>
+      </div>
+      <label for="tempB" style="margin-top:8px">유지한 온도와 시간</label>
+      <input type="text" id="tempB" placeholder="예: 손으로 감싸 약 35 ℃로 10분">
+      <label for="ctrlB" style="margin-top:8px">조작 변인 / 통제 변인</label>
+      <input type="text" id="ctrlB" placeholder="예: 조작 변인 — 침의 유무 / 통제 변인 — 녹말 용액의 양과 농도, 온도, 시간">
+      <label for="whyB" style="margin-top:8px">시험관 A를 함께 두는 까닭</label>
+      <textarea id="whyB" placeholder="예: 대조군으로 두어, 색깔 변화가 침의 작용 때문임을 확인하기 위해서이다."></textarea>
+    </div>
+
+    <div class="card">
+      <h2>② 검출 결과</h2>
+      <div class="scroll">
+        <table class="rec" id="tblB">
+          <tr><th style="width:34%">검출 반응</th><th>시험관 A (증류수)</th><th>시험관 B (침)</th></tr>
+          <tr><td class="lab">아이오딘 반응</td><td><input type="text" data-k="iodA" placeholder="색깔 변화"></td><td><input type="text" data-k="iodB" placeholder="색깔 변화"></td></tr>
+          <tr><td class="lab">베네딕트 반응</td><td><input type="text" data-k="benA" placeholder="색깔 변화"></td><td><input type="text" data-k="benB" placeholder="색깔 변화"></td></tr>
+        </table>
+      </div>
+      <div class="hint" style="margin-top:10px">
+        아이오딘 반응은 녹말이 남아 있는지, 베네딕트 반응은 당이 생겼는지를 확인하는 검사입니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>③ 결론과 해석</h2>
+      <label for="concB">두 시험관의 색깔 변화가 다른 까닭</label>
+      <textarea id="concB" placeholder="예: 침을 넣은 B에서는 녹말이 당으로 분해되어 …"></textarea>
+      <label for="inferB" style="margin-top:8px">실험 결과로 알 수 있는 침의 작용</label>
+      <textarea id="inferB" placeholder="예: 침은 녹말을 당(엿당)으로 분해한다."></textarea>
+      <label for="applyB" style="margin-top:8px">[적용] 밥을 오래 씹을수록 단맛이 나는 까닭</label>
+      <textarea id="applyB" placeholder="소화효소의 작용과 관련지어 써 보세요."></textarea>
+    </div>
+
+    <div class="card">
+      <h2>안전 확인</h2>
+      <label class="chk"><input type="checkbox" class="safeB"> 검출 용액이 피부에 묻지 않도록 주의했고, 묻었을 때는 즉시 흐르는 물에 씻었습니다.</label>
+      <label class="chk"><input type="checkbox" class="safeB"> 베네딕트 반응은 직접 가열하지 않고 중탕했으며, 내열 장갑을 착용했습니다.</label>
+      <label class="chk"><input type="checkbox" class="safeB"> 침을 다루며 장난치지 않았고, 사용한 기구는 정해진 곳에 분리해 두었습니다.</label>
+    </div>
+  </section>
+
+  <button id="submitBtn">탐구 기록 제출하기</button>
+  <div id="resultBox" class="result"></div>
+  <button class="no-print" id="summaryBtn" style="background:#eaf1fb;color:var(--main);margin-top:8px">요약문 만들기 · 복사 (백업용)</button>
+  <div class="summary-out" id="summaryOut"></div>
+  <p class="note" style="margin-bottom:40px">탐구 기록은 여러 번 제출할 수 있습니다. (마지막 제출이 최종본)</p>
+</div>
+
+<script src="assets/config.js"></script>
+<script>
+const FOODS = ["떡", "달걀흰자", "어묵", "우유", "주스", "직접 고른 음식물"];
+const COLS = ["iod", "biu", "sud", "ben"];
+let cur = "A";
+
+(function buildA() {
+  const t = document.getElementById("tblA");
+  FOODS.forEach((f, i) => {
+    const tr = document.createElement("tr");
+    let html = '<td class="lab">' + (i === FOODS.length - 1
+      ? '<input type="text" data-k="food' + i + '" placeholder="직접 입력">'
+      : f + '<input type="hidden" data-k="food' + i + '" value="' + f + '">') + '</td>';
+    COLS.forEach(c => { html += '<td><input type="text" data-k="' + c + i + '" placeholder="색깔 변화"></td>'; });
+    tr.innerHTML = html;
+    t.appendChild(tr);
+  });
+})();
+
+function showLab(which) {
+  cur = which;
+  document.getElementById("labA").classList.toggle("on", which === "A");
+  document.getElementById("labB").classList.toggle("on", which === "B");
+  document.getElementById("tabA").classList.toggle("on", which === "A");
+  document.getElementById("tabB").classList.toggle("on", which === "B");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+const g = id => document.getElementById(id);
+const val = k => { const el = document.querySelector('[data-k="' + k + '"]'); return el ? el.value.trim() : ""; };
+
+function collect() {
+  const base = { sid: g("sid").value.trim(), name: g("sname").value.trim(), group: g("group").value.trim() };
+  if (cur === "A") {
+    const rows = FOODS.map((f, i) => ({
+      음식물: val("food" + i) || f,
+      아이오딘: val("iod" + i), 뷰렛: val("biu" + i), 수단3: val("sud" + i), 베네딕트: val("ben" + i)
+    })).filter(r => r.아이오딘 || r.뷰렛 || r.수단3 || r.베네딕트);
+    return Object.assign(base, {
+      lab: "영양소 검출 (2차시)", predict: g("predict").value.trim(), rows: rows,
+      conclusion: g("concA").value.trim(), diff: g("diffA").value.trim(), variation: g("varA").value.trim()
+    });
+  }
+  return Object.assign(base, {
+    lab: "침의 소화 작용 (4차시)",
+    tubeA: g("tubeA").value.trim(), tubeB: g("tubeB").value.trim(),
+    temp: g("tempB").value.trim(), control: g("ctrlB").value.trim(), why: g("whyB").value.trim(),
+    rows: [
+      { 검출: "아이오딘 반응", A: val("iodA"), B: val("iodB") },
+      { 검출: "베네딕트 반응", A: val("benA"), B: val("benB") }
+    ],
+    conclusion: g("concB").value.trim(), infer: g("inferB").value.trim(), apply: g("applyB").value.trim()
+  });
+}
+
+function summaryText() {
+  const d = collect();
+  let s = "[" + d.lab + "] " + (d.group || "-") + " / " + (d.sid || "-") + " " + (d.name || "-") + "\n";
+  d.rows.forEach(r => { s += Object.entries(r).map(([k, v]) => k + ": " + (v || "-")).join(" | ") + "\n"; });
+  Object.entries(d).forEach(([k, v]) => {
+    if (["sid", "name", "group", "lab", "rows"].indexOf(k) === -1 && v) s += "\n[" + k + "] " + v;
+  });
+  return s;
+}
+
+g("summaryBtn").addEventListener("click", async () => {
+  const out = g("summaryOut");
+  const txt = summaryText();
+  out.style.display = "block"; out.textContent = txt;
+  try {
+    await navigator.clipboard.writeText(txt);
+    g("summaryBtn").textContent = "✔ 복사 완료";
+    setTimeout(() => g("summaryBtn").textContent = "요약문 만들기 · 복사 (백업용)", 1800);
+  } catch (e) { /* 복사 실패 시 화면의 요약문을 직접 선택해 복사 */ }
+});
+
+g("submitBtn").addEventListener("click", async () => {
+  const resBox = g("resultBox");
+  const err = m => { resBox.className = "result err"; resBox.textContent = m; };
+  const d = collect();
+  if (!/^\d{4,5}$/.test(d.sid)) return err("학번을 정확히 입력하세요. (예: 2반 3번 → 20203)");
+  if (d.name.length < 2) return err("이름을 입력하세요.");
+  const boxes = document.querySelectorAll(cur === "A" ? ".safeA" : ".safeB");
+  for (const b of boxes) if (!b.checked) return err("안전 확인 항목에 모두 체크해야 제출할 수 있습니다.");
+  if (!d.rows.length) return err("검출 결과를 한 줄 이상 입력하세요.");
+
+  const btn = g("submitBtn"); btn.disabled = true; btn.textContent = "제출 중...";
+  try {
+    const r = await fetch(SCRIPT_URL, {
+      method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(Object.assign({ action: "record", summary: summaryText() }, d))
+    });
+    const j = await r.json();
+    if (j.ok) {
+      resBox.className = "result ok";
+      resBox.innerHTML = "<b>제출 완료!</b> 탐구 기록이 저장되었습니다. 고칠 내용이 있으면 수정한 뒤 다시 제출하세요.";
+    } else err(j.message || "제출에 실패했습니다. 아래 [요약문 만들기·복사]로 백업한 뒤 선생님께 알리세요.");
+  } catch (e) {
+    err("서버에 연결할 수 없습니다. 와이파이를 확인하고, 아래 [요약문 만들기·복사]로 백업해 두세요.");
+  }
+  btn.disabled = false; btn.textContent = "탐구 기록 제출하기";
+  resBox.scrollIntoView({ behavior: "smooth" });
+});
+</script>
+</body>
+</html>
