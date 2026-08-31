@@ -24,6 +24,13 @@
   </div>
   <div id="msgBox" class="result"></div>
   <div class="card">
+    <h2>서버 점검</h2>
+    <p class="note">서버가 실제로 인식하는 활동지 목록을 그대로 확인합니다. 위 목록은 이 페이지에 적힌 이름이고, 아래가 서버의 응답입니다.</p>
+    <button style="width:auto;padding:9px 16px;font-size:.9rem" onclick="showRaw()">서버 응답 보기</button>
+    <pre id="rawBox" style="display:none;white-space:pre-wrap;background:#f7f9fc;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:.8rem;margin-top:10px"></pre>
+  </div>
+
+  <div class="card">
     <h2>평가 자료</h2>
     <div class="list">
       <a href="rubric.html">📋 Ⅴ-2. 식물의 호흡과 광합성산물 · 채점표<span>[9과12-02]·[9과12-03] 연계 루브릭 · 관찰 기록란 · 인쇄용</span></a>
@@ -57,13 +64,30 @@ async function loadStatus() {
     const r = await fetch(SCRIPT_URL + "?action=status");
     const d = await r.json();
     if (!d.ok) throw 0;
+    const missing = [];
     box.innerHTML = Object.keys(WS_NAMES).map(ws => {
+      const known = Object.prototype.hasOwnProperty.call(d.status, ws);
       const open = !!d.status[ws];
+      if (!known) missing.push(ws);
+      const state = !known
+        ? '<span class="mark-no">⚠ 서버 미등록</span><br><span class="note">Apps Script에 이 활동지의 정답이 없습니다. 학생이 제출하면 실패합니다.</span>'
+        : `<span class="${open ? 'mark-ok' : 'mark-no'}">${open ? '공개 중' : '비공개'}</span>`;
+      const btn = known
+        ? `<button style="width:auto;padding:8px 14px" onclick="toggle('${ws}', ${open ? "'N'" : "'Y'"})">${open ? '비공개로 전환' : '정답 공개'}</button>`
+        : '';
       return `<div class="q" style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-        <div><b>${WS_NAMES[ws]}</b><br><span class="${open ? 'mark-ok' : 'mark-no'}">${open ? '공개 중' : '비공개'}</span></div>
-        <button style="width:auto;padding:8px 14px" onclick="toggle('${ws}', ${open ? "'N'" : "'Y'"})">${open ? '비공개로 전환' : '정답 공개'}</button>
+        <div><b>${WS_NAMES[ws]}</b><br>${state}</div>${btn}
       </div>`;
     }).join("");
+    if (missing.length) {
+      box.insertAdjacentHTML('afterbegin',
+        `<div class="result err" style="display:block;margin:0 0 12px">
+          <b>서버에 등록되지 않은 활동지 ${missing.length}개</b> — ${missing.join(', ')}<br>
+          <span class="note">Apps Script의 정답 객체에 해당 항목을 추가하고
+          <b>배포 관리 → 편집 → 버전: 새 버전</b>으로 배포해야 학생 제출이 정상 처리됩니다.
+          코드를 저장(Ctrl+S)했는지, 배포 시 ‘새 버전’을 선택했는지 확인하세요.</span>
+        </div>`);
+    }
   } catch (e) {
     box.innerHTML = '<p class="note">상태를 불러올 수 없습니다. config.js의 서버 URL 설정을 확인하세요.</p>';
   }
@@ -82,6 +106,14 @@ async function toggle(ws, open) {
     else { msg.className = "result err"; msg.textContent = d.message || "실패했습니다."; }
   } catch (e) { msg.className = "result err"; msg.textContent = "서버에 연결할 수 없습니다."; }
   loadStatus();
+}
+async function showRaw() {
+  const box = document.getElementById("rawBox");
+  box.style.display = "block"; box.textContent = "불러오는 중...";
+  try {
+    const r = await fetch(SCRIPT_URL + "?action=status");
+    box.textContent = await r.text();
+  } catch (e) { box.textContent = "서버에 연결할 수 없습니다."; }
 }
 loadStatus();
 </script>
