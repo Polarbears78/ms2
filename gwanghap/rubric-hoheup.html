@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>채점표 · 호흡과 배설</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .wrap{max-width:900px}
+  table.rb{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:10px}
+  table.rb th,table.rb td{border:1px solid #c8d0d6;padding:6px 7px;vertical-align:top;text-align:left}
+  table.rb th{background:#eaf1fb;color:var(--main);font-size:.78rem}
+  table.rb td.el{background:#f7f9fc;font-weight:700;width:17%}
+  table.rb td.cha{width:9%;text-align:center;white-space:nowrap;font-size:.78rem}
+  table.rb td.mk{width:9%;text-align:center;white-space:nowrap}
+  .goal-box{background:#eaf1fb;border-radius:8px;padding:12px 14px;font-size:.88rem;line-height:1.9}
+  .goal-box b{color:var(--main)}
+  .obs{display:block;width:100%;box-sizing:border-box;min-height:90px;border:1px solid var(--line);border-radius:8px;padding:9px;font-family:inherit;font-size:.92rem;line-height:1.6;resize:vertical;background:#fff}
+  .warn{background:#fff8e1;border:1px solid #ffc107;border-radius:8px;padding:12px 14px;font-size:.83rem;line-height:1.8;margin-top:12px}
+  .toolbar{display:flex;gap:8px;margin:10px 0}
+  .toolbar button{width:auto;padding:9px 16px;font-size:.9rem}
+  .map{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:8px}
+  .map th,.map td{border:1px solid var(--line);padding:5px 8px;text-align:left}
+  .map th{background:#eaf1fb;color:var(--main);text-align:center}
+  .map td.c{text-align:center;white-space:nowrap}
+  @media print{
+    header,.toolbar,.no-print{display:none!important}
+    body{background:#fff}
+    .card{border:none;padding:0;margin:10px 0}
+    table.rb tr,.card{break-inside:avoid;page-break-inside:avoid}
+    .obs{border-color:#999}
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>채점표 · Ⅵ-2. 호흡과 배설</h1>
+  <p>Ⅵ. 동물과 에너지 · 교과서 220~232쪽 · 전 7차시 · <a href="teacher.html" style="color:#cfe3ff">교사용 페이지로</a></p>
+</div></header>
+
+<div class="wrap">
+  <div class="toolbar no-print">
+    <button onclick="window.print()">🖨️ 인쇄 / PDF</button>
+  </div>
+
+  <div class="card">
+    <h2>차시별 학습 목표 (교수·학습 지도안)</h2>
+    <div class="goal-box">
+      <b>1차시</b> 호흡계의 구조와 기능을 설명할 수 있다.<br>
+      <b>2차시</b> 호흡운동의 원리를 설명하고, 호흡운동의 원리를 나타내는 모형을 만들 수 있다.<br>
+      <b>3차시</b> 배설계의 구조와 기능을 설명할 수 있다.<br>
+      <b>4차시</b> 오줌이 생성되는 과정을 이해하고, 노폐물이 배설되는 과정을 모식도로 표현할 수 있다.<br>
+      <b>5·6차시</b> 동물이 세포호흡으로 에너지를 얻는 과정을 소화·순환·호흡·배설과 관련지어 통합적으로 설명할 수 있다.
+    </div>
+    <p class="note" style="margin-top:10px">
+      ※ 성취기준 코드는 학교에서 채택한 교육과정 문서를 기준으로 교사가 확인하여 기입하십시오.
+      본 채점표는 위 차시별 학습 목표를 평가 준거로 삼습니다.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>활동지 — 차시 대응</h2>
+    <table class="map">
+      <tr><th>차시</th><th>활동지</th><th>교과서</th><th>문항</th></tr>
+      <tr><td class="c">1</td><td><a href="ws13.html">호흡계의 구조와 기능(1)</a></td><td class="c">220~223</td><td class="c">11</td></tr>
+      <tr><td class="c">2</td><td><a href="ws14.html">호흡계의 구조와 기능(2) 호흡운동</a></td><td class="c">224~225</td><td class="c">10</td></tr>
+      <tr><td class="c">3</td><td><a href="ws15.html">배설계의 구조와 기능(1)</a></td><td class="c">226~227</td><td class="c">10</td></tr>
+      <tr><td class="c">4</td><td><a href="ws16.html">배설계의 구조와 기능(2) 오줌의 생성</a></td><td class="c">228~229</td><td class="c">10</td></tr>
+      <tr><td class="c">5·6</td><td><a href="ws17.html">소화, 순환, 호흡, 배설의 관계</a></td><td class="c">230~232</td><td class="c">9</td></tr>
+      <tr><td class="c">7</td><td><a href="ws18.html">중단원 점검</a></td><td class="c">220~232</td><td class="c">10</td></tr>
+      <tr><td class="c">2·4</td><td><a href="record-hoheup.html">탐구 기록 (호흡운동 모형 / 오줌 생성 모식도)</a></td><td class="c">225·229</td><td class="c">—</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>평가 요소별 채점 기준 (3수준)</h2>
+    <table class="rb">
+      <tr><th>평가 요소</th><th>차시</th><th>상</th><th>중</th><th>하</th><th>판정</th></tr>
+      <tr>
+        <td class="el">호흡계의 구조와 기능</td><td class="cha">1</td>
+        <td>각 기관의 구조를 기능과 연결하고, 허파꽈리가 많은 것이 기체 교환에 유리한 까닭을 표면적으로 설명한다.</td>
+        <td>기관의 이름과 기능은 말하나 구조와 기능을 연결하여 설명하지 못한다.</td>
+        <td>호흡계를 이루는 기관을 구분하지 못한다.</td>
+        <td class="mk">상 · 중 · 하</td>
+      </tr>
+      <tr>
+        <td class="el">기체 교환의 방향 파악</td><td class="cha">1</td>
+        <td>허파꽈리와 모세혈관 사이 두 기체의 이동 방향을 모두 정확히 설명한다.</td>
+        <td>한쪽 기체의 방향만 맞히거나 방향을 일부 혼동한다.</td>
+        <td>기체 교환의 방향을 설명하지 못한다.</td>
+        <td class="mk">상 · 중 · 하</td>
+      </tr>
+      <tr>
+        <td class="el">호흡운동의 원리 설명</td><td class="cha">2</td>
+        <td>갈비뼈·가로막의 운동을 흉강의 부피와 압력 변화에 연결하여 들숨과 날숨을 모두 설명한다.</td>
+        <td>들숨과 날숨 중 하나만 설명하거나 부피·압력 중 하나가 빠져 있다.</td>
+        <td>폐가 스스로 움직인다고 서술하는 등 원리를 설명하지 못한다.</td>
+        <td class="mk">상 · 중 · 하</td>
+      </tr>
+      <tr>
+        <td class="el">모형 제작과 한계 인식</td><td class="cha">2</td>
+        <td>모형의 각 부분을 우리 몸의 구조에 정확히 대응시키고, 실제와 다른 점을 근거를 들어 지적한다.</td>
+        <td>대응은 하나 모형의 한계를 지적하지 못한다.</td>
+        <td>모형의 각 부분이 무엇에 해당하는지 구분하지 못한다.</td>
+        <td class="mk">상 · 중 · 하</td>
+      </tr>
+      <tr>
+        <td class="el">배설계의 구조와 기능</td><td class="cha">3</td>
+        <td>배설계 기관과 콩팥단위의 구조를 각각의 기능과 연결하여 설명하고, 배설과 배출을 구분한다.</td>
+        <td>기관 이름은 말하나 콩팥단위의 구조나 기능 연결이 부정확하다.</td>
+        <td>배설계를 이루는 기관을 구분하지 못한다.</td>
+        <td class="mk">상 · 중 · 하</td>
+      </tr>
+      <tr>
+        <td class="el">오줌 생성 과정<br>(모식도 표현)</td><td class="cha">4</td>
+        <td>여과·재흡수·분비의 이동 방향과 물질을 각각 정확히 짚고, 이를 모식도로 표현한다.</td>
+        <td>세 과정 중 일부만 설명하거나 이동 방향이 일부 어긋난다.</td>
+        <td>오줌이 만들어지는 과정을 순서대로 설명하지 못한다.</td>
+        <td class="mk">상 · 중 · 하</td>
+      </tr>
+      <tr>
+        <td class="el">기관계의 통합적 작용<br>설명</td><td class="cha">5·6</td>
+        <td>세포호흡을 중심으로 네 기관계의 역할과 물질의 들어오는·나가는 경로를 모두 연결하여 설명한다.</td>
+        <td>기관계의 역할은 나열하나 물질의 흐름으로 연결하지 못한다.</td>
+        <td>세포호흡과 기관계의 관계를 설명하지 못한다.</td>
+        <td class="mk">상 · 중 · 하</td>
+      </tr>
+      <tr>
+        <td class="el">탐구 수행<br>(안전 · 협력)</td><td class="cha">2·5·6</td>
+        <td>가위·송곳 사용 시 안전 수칙을 지키고, 모둠에서 맡은 역할을 책임 있게 수행하며 결과를 근거로 설명한다.</td>
+        <td>활동에 참여하나 안전 수칙이나 역할 수행이 일부 미흡하다.</td>
+        <td>안전 수칙을 지키지 않거나 활동에 참여하지 않는다.</td>
+        <td class="mk">상 · 중 · 하</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>관찰 사실 기록</h2>
+    <p class="note">관찰한 행동 · 발언 · 산출물만 사실 그대로 기록합니다. 추측, 성향 평가, 과장 표현은 쓰지 않습니다.</p>
+    <textarea class="obs" placeholder="예: 고무막을 당길 때와 밀 때의 차이를 부피와 압력으로 설명함 / 모형에 갈비뼈에 해당하는 부분이 없다는 점을 스스로 지적함 / 역할놀이에서 순환계 역할을 맡아 영양소와 산소의 전달 경로를 빠짐없이 말함"></textarea>
+  </div>
+
+  <div class="card">
+    <h2>오개념 점검 항목</h2>
+    <p class="note">지도안의 도입 발문과 유의 사항을 문항으로 옮긴 지점입니다. 응답에서 아래가 관찰되면 개별 피드백 대상으로 표시합니다.</p>
+    <ul class="note" style="margin:6px 0 0;padding-left:18px;line-height:1.9">
+      <li>폐가 스스로 움직여 공기를 빨아들인다고 서술 <span style="color:#667">— ws13 · ws14</span></li>
+      <li>들숨·날숨에서 갈비뼈와 가로막의 방향을 같게 서술 <span style="color:#667">— ws14</span></li>
+      <li>배설과 배출(소화되지 않은 찌꺼기)을 구분하지 못함 <span style="color:#667">— ws15</span></li>
+      <li>단백질이 여과된다고 서술하거나 포도당이 오줌으로 나간다고 서술 <span style="color:#667">— ws16 · ws18</span></li>
+      <li>세포호흡을 폐에서 일어나는 기체 교환과 같은 것으로 서술 <span style="color:#667">— ws17 · ws18</span></li>
+      <li>이산화 탄소와 요소가 나가는 기관계를 서로 바꾸어 서술 <span style="color:#667">— ws17</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>지도 시 유의점</h2>
+    <div class="warn">
+      · 본 채점표는 수업 설계 보조 자료이며, 성취 수준의 최종 판정과 학교생활기록부 기재 여부는 교사의 전문적 검토로 결정합니다.<br>
+      · 배점 · 반영 비율은 학교 학업성적관리규정과 평가 계획에 맞추어 조정하십시오.<br>
+      · 학교생활기록부 기재 시에는 관찰된 사실과 학생이 실제로 산출한 결과에 근거하여 서술합니다.<br>
+      · 2022 개정 교육과정에서 바뀐 용어(허파꽈리 · 숨관 · 숨관가지 · 가로막 · 토리 · 콩팥단위 · 오줌관)를 사용했는지 확인하되, 용어만을 이유로 성취 수준을 낮추지 않습니다.<br>
+      · ws16의 오줌 검사 문항은 여과 · 재흡수 개념을 적용해 해석하는 활동이며, 실제 건강 상태를 진단하는 활동이 아님을 학생에게 안내합니다.
+    </div>
+  </div>
+
+  <div class="card no-print">
+    <h2>탐구 안전 관리 (호흡운동 모형 만들기)</h2>
+    <ul class="note" style="margin:0;padding-left:18px;line-height:1.9">
+      <li>플라스틱 컵 바닥에 구멍을 뚫을 때 송곳이나 가위에 다치지 않도록 안전 장갑을 착용하게 합니다.</li>
+      <li>송곳은 컵을 손으로 잡은 채 뚫지 않고, 바닥에 고정한 상태에서 사용하도록 지도합니다.</li>
+      <li>잘린 고무나 플라스틱 조각을 바로 정리하여 발에 밟히지 않게 합니다.</li>
+      <li>구멍의 지름은 Y자관보다 조금 작게 뚫어야 공기가 새지 않습니다. 공기가 새면 모형이 작동하지 않으므로 미리 안내합니다.</li>
+    </ul>
+  </div>
+
+  <p class="note" style="margin-bottom:40px">이 페이지는 교사용입니다. 학생에게 주소를 공유하지 마십시오.</p>
+</div>
+</body>
+</html>

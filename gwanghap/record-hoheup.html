@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>탐구 기록 · 호흡과 배설</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .chk{display:block;margin:6px 0;font-weight:500;font-size:.93rem}
+  .tabs{display:flex;gap:8px;margin:14px 0 0}
+  .tabs button{flex:1;background:var(--bg);color:var(--main);border:1px solid var(--line);font-size:.92rem;padding:10px 6px}
+  .tabs button.on{background:var(--main);color:#fff;border-color:var(--main)}
+  section.lab{display:none}
+  section.lab.on{display:block}
+  table.rec{width:100%;border-collapse:collapse;font-size:.84rem}
+  table.rec th,table.rec td{border:1px solid var(--line);padding:4px}
+  table.rec th{background:#eaf1fb;color:var(--main);font-size:.78rem;padding:6px 4px}
+  table.rec td{padding:2px}
+  table.rec input{border:none;padding:7px 4px;font-size:.9rem;width:100%}
+  table.rec input:focus{outline:2px solid var(--main);outline-offset:-2px}
+  table.rec td.lab{background:#f7f9fc;font-weight:600;text-align:center;font-size:.84rem;padding:6px 4px}
+  .scroll{overflow-x:auto}
+  .hint{background:#eaf1fb;border-radius:8px;padding:10px 12px;font-size:.83rem;line-height:1.7;color:#345}
+  .summary-out{white-space:pre-wrap;background:#f7f9fc;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:.82rem;margin-top:10px;display:none}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>탐구 기록 · 호흡과 배설</h1>
+  <p>Ⅵ. 동물과 에너지 · 2. 호흡과 배설 · 2차시 / 4차시 · <a href="index.html" style="color:#cfe3ff">목록으로</a></p>
+</div></header>
+
+<div class="wrap">
+  <div class="card">
+    <h2>모둠 · 학생 정보</h2>
+    <div class="row">
+      <div><label for="sid">학번 (예: 20203)</label><input type="text" id="sid" inputmode="numeric"></div>
+      <div><label for="sname">이름</label><input type="text" id="sname"></div>
+    </div>
+    <label for="group" style="margin-top:8px">모둠</label>
+    <input type="text" id="group" placeholder="예: 3모둠">
+    <div class="tabs">
+      <button type="button" id="tabA" class="on" onclick="showLab('A')">2차시 · 호흡운동 모형</button>
+      <button type="button" id="tabB" onclick="showLab('B')">4차시 · 오줌 생성 모식도</button>
+    </div>
+  </div>
+
+  <!-- ───── 2차시 · 호흡운동 모형 ───── -->
+  <section class="lab on" id="labA">
+    <div class="card">
+      <h2>① 모형과 우리 몸 비교</h2>
+      <p class="note">만든 모형의 각 부분이 우리 몸의 어느 부분에 해당하는지 씁니다.</p>
+      <div class="scroll">
+        <table class="rec" id="tblA">
+          <tr><th style="width:40%">모형의 부분</th><th>우리 몸에서 해당하는 부분</th></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>② 관찰 결과</h2>
+      <label for="pullA">고무막을 아래로 잡아당겼을 때 고무풍선의 변화</label>
+      <input type="text" id="pullA" placeholder="예: 부풀어 올랐다">
+      <label for="pushA" style="margin-top:8px">고무막을 위로 밀어 올렸을 때 고무풍선의 변화</label>
+      <input type="text" id="pushA" placeholder="예: 오므라들었다">
+      <label for="whyA" style="margin-top:8px">그렇게 되는 까닭 (부피와 압력으로 설명)</label>
+      <textarea id="whyA" placeholder="예: 고무막을 당기면 컵 속 공간의 부피가 커지고 압력이 낮아져 …"></textarea>
+      <div class="hint" style="margin-top:10px">
+        고무막을 당김 = 들숨 · 고무막을 밀어 올림 = 날숨. 부피가 커지면 압력이 낮아지고, 압력이 낮은 쪽으로 공기가 들어옵니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>③ 모형의 한계와 개선</h2>
+      <label for="limitA">이 모형이 실제 우리 몸의 호흡운동과 다른 점</label>
+      <textarea id="limitA" placeholder="예: 실제로는 갈비뼈의 운동도 함께 일어나는데 모형에는 갈비뼈에 해당하는 부분이 없다."></textarea>
+      <label for="ideaA" style="margin-top:8px">[창의·융합] 한계를 보완할 수 있는 다른 모형 아이디어</label>
+      <textarea id="ideaA" placeholder="어떤 재료로 무엇을 표현할지 써 보세요."></textarea>
+    </div>
+
+    <div class="card">
+      <h2>안전 확인</h2>
+      <label class="chk"><input type="checkbox" class="safeA"> 송곳과 가위를 사용할 때 안전 장갑을 착용하고 다치지 않도록 주의했습니다.</label>
+      <label class="chk"><input type="checkbox" class="safeA"> 컵을 손으로 잡은 채 뚫지 않고, 바닥에 고정한 상태에서 구멍을 뚫었습니다.</label>
+      <label class="chk"><input type="checkbox" class="safeA"> 잘린 고무·플라스틱 조각을 바로 정리했습니다.</label>
+    </div>
+  </section>
+
+  <!-- ───── 4차시 · 오줌 생성 모식도 ───── -->
+  <section class="lab" id="labB">
+    <div class="card">
+      <h2>① 단계별 정리</h2>
+      <p class="note">각 과정에서 물질이 어디에서 어디로 이동하는지, 어떤 물질이 이동하는지 씁니다.</p>
+      <div class="scroll">
+        <table class="rec" id="tblB">
+          <tr><th style="width:18%">과정</th><th style="width:38%">이동 경로 (어디 → 어디)</th><th>이동하는 물질</th></tr>
+          <tr><td class="lab">여과</td><td><input type="text" data-k="path1" placeholder="예: 토리 → 보먼주머니"></td><td><input type="text" data-k="mat1" placeholder="예: 요소, 포도당, 물 …"></td></tr>
+          <tr><td class="lab">재흡수</td><td><input type="text" data-k="path2" placeholder="예: 세뇨관 → 모세혈관"></td><td><input type="text" data-k="mat2" placeholder=""></td></tr>
+          <tr><td class="lab">분비</td><td><input type="text" data-k="path3" placeholder="예: 모세혈관 → 세뇨관"></td><td><input type="text" data-k="mat3" placeholder=""></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>② 몸에 남는 물질과 나가는 물질</h2>
+      <label for="stayB">오줌이 만들어질 때 몸에 남는 물질과 그 까닭</label>
+      <textarea id="stayB" placeholder="예: 포도당과 아미노산은 몸에 필요하므로 세뇨관에서 모두 재흡수되어 …"></textarea>
+      <label for="outB" style="margin-top:8px">몸 밖으로 나가는 물질과 그 까닭</label>
+      <textarea id="outB" placeholder="예: 요소는 세포호흡으로 생긴 노폐물이므로 …"></textarea>
+      <label for="pathB" style="margin-top:8px">오줌이 몸 밖으로 나가는 경로</label>
+      <input type="text" id="pathB" placeholder="예: 콩팥 → 오줌관 → 방광 → 요도">
+    </div>
+
+    <div class="card">
+      <h2>③ 모식도 설명</h2>
+      <p class="note">모식도는 활동지에 그린 뒤, 각 단계에서 일어나는 일을 한 문장씩 정리해 입력합니다.</p>
+      <label for="modelB">모식도 단계별 설명</label>
+      <textarea id="modelB" placeholder="여과: … / 재흡수: … / 분비: …" style="min-height:110px"></textarea>
+    </div>
+
+    <div class="card">
+      <h2>확인</h2>
+      <label class="chk"><input type="checkbox" class="safeB"> 모식도를 모둠원과 함께 완성하고, 각 단계의 이동 방향을 확인했습니다.</label>
+      <label class="chk"><input type="checkbox" class="safeB"> 오줌이 만들어지는 과정이 끊어진 단계가 아니라 이어지는 과정임을 확인했습니다.</label>
+    </div>
+  </section>
+
+  <button id="submitBtn">탐구 기록 제출하기</button>
+  <div id="resultBox" class="result"></div>
+  <button class="no-print" id="summaryBtn" style="background:#eaf1fb;color:var(--main);margin-top:8px">요약문 만들기 · 복사 (백업용)</button>
+  <div class="summary-out" id="summaryOut"></div>
+  <p class="note" style="margin-bottom:40px">탐구 기록은 여러 번 제출할 수 있습니다. (마지막 제출이 최종본)</p>
+</div>
+
+<script src="assets/config.js?v=20260910"></script>
+<script>
+const PARTS = [
+  ["플라스틱 컵", "예: 흉강"],
+  ["Y자관", ""],
+  ["고무풍선", ""],
+  ["고무막(고무찰흙)", ""]
+];
+let cur = "A";
+
+(function buildA() {
+  const t = document.getElementById("tblA");
+  PARTS.forEach(function (p, i) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = '<td class="lab">' + p[0] + '</td>'
+      + '<td><input type="text" data-k="part' + i + '" placeholder="' + p[1] + '"></td>';
+    t.appendChild(tr);
+  });
+})();
+
+function showLab(which) {
+  cur = which;
+  document.getElementById("labA").classList.toggle("on", which === "A");
+  document.getElementById("labB").classList.toggle("on", which === "B");
+  document.getElementById("tabA").classList.toggle("on", which === "A");
+  document.getElementById("tabB").classList.toggle("on", which === "B");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+const g = id => document.getElementById(id);
+const val = k => { const el = document.querySelector('[data-k="' + k + '"]'); return el ? el.value.trim() : ""; };
+
+function collect() {
+  const base = { sid: g("sid").value.trim(), name: g("sname").value.trim(), group: g("group").value.trim() };
+  if (cur === "A") {
+    return Object.assign(base, {
+      lab: "호흡운동 모형 (2차시)",
+      rows: PARTS.map(function (p, i) { return { 모형: p[0], 우리몸: val("part" + i) }; }).filter(r => r.우리몸),
+      pull: g("pullA").value.trim(), push: g("pushA").value.trim(), why: g("whyA").value.trim(),
+      limit: g("limitA").value.trim(), idea: g("ideaA").value.trim()
+    });
+  }
+  return Object.assign(base, {
+    lab: "오줌 생성 모식도 (4차시)",
+    rows: [
+      { 과정: "여과", 경로: val("path1"), 물질: val("mat1") },
+      { 과정: "재흡수", 경로: val("path2"), 물질: val("mat2") },
+      { 과정: "분비", 경로: val("path3"), 물질: val("mat3") }
+    ].filter(r => r.경로 || r.물질),
+    stay: g("stayB").value.trim(), out: g("outB").value.trim(),
+    path: g("pathB").value.trim(), model: g("modelB").value.trim()
+  });
+}
+
+function summaryText() {
+  const d = collect();
+  let s = "[" + d.lab + "] " + (d.group || "-") + " / " + (d.sid || "-") + " " + (d.name || "-") + "\n";
+  d.rows.forEach(function (r) { s += Object.entries(r).map(([k, v]) => k + ": " + (v || "-")).join(" | ") + "\n"; });
+  Object.entries(d).forEach(function (e) {
+    if (["sid", "name", "group", "lab", "rows"].indexOf(e[0]) === -1 && e[1]) s += "\n[" + e[0] + "] " + e[1];
+  });
+  return s;
+}
+
+g("summaryBtn").addEventListener("click", async () => {
+  const out = g("summaryOut");
+  const txt = summaryText();
+  out.style.display = "block"; out.textContent = txt;
+  try {
+    await navigator.clipboard.writeText(txt);
+    g("summaryBtn").textContent = "✔ 복사 완료";
+    setTimeout(() => g("summaryBtn").textContent = "요약문 만들기 · 복사 (백업용)", 1800);
+  } catch (e) { /* 복사 실패 시 화면의 요약문을 직접 선택해 복사 */ }
+});
+
+g("submitBtn").addEventListener("click", async () => {
+  const resBox = g("resultBox");
+  const err = m => { resBox.className = "result err"; resBox.textContent = m; };
+  const d = collect();
+  if (!/^\d{5}$/.test(d.sid)) return err("학번을 5자리로 정확히 입력하세요. (예: 2반 3번 → 20203)");
+  if (d.name.length < 2) return err("이름을 입력하세요.");
+  const boxes = document.querySelectorAll(cur === "A" ? ".safeA" : ".safeB");
+  for (const b of boxes) if (!b.checked) return err("확인 항목에 모두 체크해야 제출할 수 있습니다.");
+  if (!d.rows.length) return err("표를 한 줄 이상 채워 주세요.");
+
+  const btn = g("submitBtn"); btn.disabled = true; btn.textContent = "제출 중...";
+  try {
+    const r = await fetch(SCRIPT_URL, {
+      method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(Object.assign({ action: "record", summary: summaryText() }, d))
+    });
+    const j = await r.json();
+    if (j.ok) {
+      resBox.className = "result ok";
+      resBox.innerHTML = "<b>제출 완료!</b> 탐구 기록이 저장되었습니다. 고칠 내용이 있으면 수정한 뒤 다시 제출하세요.";
+    } else err(j.message || "제출에 실패했습니다. 아래 [요약문 만들기·복사]로 백업한 뒤 선생님께 알리세요.");
+  } catch (e) {
+    err("서버에 연결할 수 없습니다. 와이파이를 확인하고, 아래 [요약문 만들기·복사]로 백업해 두세요.");
+  }
+  btn.disabled = false; btn.textContent = "탐구 기록 제출하기";
+  resBox.scrollIntoView({ behavior: "smooth" });
+});
+</script>
+</body>
+</html>
