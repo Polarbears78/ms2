@@ -23,6 +23,8 @@
     box.appendChild(div);
   });
 
+  const BTN_LABEL = "제출하기 (1회만 가능)";
+
   document.getElementById("submitBtn").addEventListener("click", async () => {
     const sid = document.getElementById("sid").value.trim();
     const name = document.getElementById("sname").value.trim();
@@ -42,16 +44,45 @@
     }
 
     const btn = document.getElementById("submitBtn");
-    btn.disabled = true; btn.textContent = "제출 중...";
-    try {
+    btn.disabled = true;
+    const body = JSON.stringify({ action: "submit", ws: QUIZ_ID, sid, name, answers });
+
+    // 한 반이 동시에 제출하면 서버가 순서대로 처리하므로 1분 가까이 걸릴 수 있다.
+    // 진행 상황을 계속 보여 주어 학생이 새로고침하거나 창을 닫지 않게 한다.
+    let sec = 0;
+    const tick = setInterval(() => {
+      sec++;
+      btn.textContent = sec < 10 ? "제출 중..." : `제출 중... ${sec}초 (창을 닫지 마세요)`;
+      if (sec === 10) {
+        resBox.className = "result"; 
+        resBox.textContent = "제출을 보내는 중입니다. 같은 반이 한꺼번에 제출하면 1분 정도 걸릴 수 있습니다. 화면을 그대로 두세요.";
+      }
+    }, 1000);
+    const stop = () => { clearInterval(tick); };
+
+    // 통신이 끊기는 경우가 있어 한 번만 자동으로 다시 시도한다.
+    // (중복 제출은 서버가 학번·차시로 막으므로 점수가 두 번 기록되지 않는다.)
+    async function send() {
       const r = await fetch(SCRIPT_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ action: "submit", ws: QUIZ_ID, sid, name, answers })
+        body: body
       });
-      const d = await r.json();
+      return await r.json();
+    }
+
+    try {
+      let d;
+      try {
+        d = await send();
+      } catch (e1) {
+        await new Promise(res => setTimeout(res, 3000));
+        d = await send();   // 1회 재시도
+      }
+      stop();
       if (d.error === "duplicate") {
-        showErr("이미 제출한 기록이 있습니다. 제출은 학생당 1회만 가능합니다.");
+        showErr("이미 제출한 기록이 있습니다. 제출은 학생당 1회만 가능합니다. (학번을 잘못 입력했다면 선생님께 말씀드리세요.)");
+        btn.textContent = "제출 완료됨";
       } else if (d.ok) {
         let html = `<b>제출 완료!</b> 자동 채점 점수: <b>${d.score} / ${d.total}</b> (서술형 제외)<br>`;
         html += d.marks.map((m, i) => m === null ? "" :
@@ -60,12 +91,13 @@
         resBox.className = "result ok"; resBox.innerHTML = html;
         document.querySelectorAll("input,textarea,button").forEach(el => el.disabled = true);
       } else {
-        showErr(d.message || "제출에 실패했습니다. 다시 시도하세요.");
-        btn.disabled = false; btn.textContent = "제출하기 (1회만 가능)";
+        showErr(d.message || "제출에 실패했습니다. 잠시 뒤 [제출하기]를 다시 눌러 주세요.");
+        btn.disabled = false; btn.textContent = BTN_LABEL;
       }
     } catch (e) {
-      showErr("서버에 연결할 수 없습니다. 와이파이 연결을 확인하고 다시 시도하세요.");
-      btn.disabled = false; btn.textContent = "제출하기 (1회만 가능)";
+      stop();
+      showErr("서버에 연결하지 못했습니다. 와이파이를 확인한 뒤 [제출하기]를 다시 눌러 주세요. 답안은 그대로 남아 있습니다.");
+      btn.disabled = false; btn.textContent = BTN_LABEL;
     }
     resBox.scrollIntoView({ behavior: "smooth" });
 
