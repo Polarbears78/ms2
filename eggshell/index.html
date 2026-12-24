@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>탄산 칼슘 양에 따른 반응속도 기록장</title>
+<style>
+:root{color-scheme:light;--page:#f4f5f3;--card:#fff;--ink:#191919;--ink2:#5f5f5f;--line:#d9dad6;--grid:#ececea;--accent:#1757ac;--soft:#e6eef8;
+--m0:#8a8a8a;--m1:#84b9f3;--m2:#338ced;--m3:#1b64be;--m4:#0e3d7e}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--page:#111;--card:#191919;--ink:#efefef;--ink2:#a5a5a5;--line:#3a3a3a;--grid:#2a2a2a;--accent:#84b9f3;--soft:#20303f;
+--m0:#8a8a8a;--m1:#1b64be;--m2:#338ced;--m3:#84b9f3;--m4:#cce3fd}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--page);color:var(--ink);font:15px/1.4 "Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;height:100dvh;display:flex;flex-direction:column;overflow:hidden;padding:10px 14px;gap:8px}
+header{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap}
+h1{font-size:19px;margin:0}
+header p{margin:0;color:var(--ink2);font-size:13px}
+h2{font-size:14px;margin:0}
+button,select,input{font:inherit;color:inherit}
+button,select{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 10px;min-height:36px}
+button{cursor:pointer}
+button[aria-pressed=true],button[aria-selected=true]{background:var(--accent);color:var(--card);border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:14px}
+.tabs{display:none}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:minmax(0,1.15fr) minmax(0,1fr);gap:10px}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;min-height:0;min-width:0;display:flex;flex-direction:column;gap:6px}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-variant-numeric:tabular-nums;flex:1;min-height:0}
+th,td{border:1px solid var(--line);text-align:center;padding:0;font-size:14px}
+th{background:var(--soft);font-weight:600}
+td input{width:100%;height:100%;min-height:19px;border:0;background:transparent;text-align:center;padding:0}
+.off{color:var(--ink2)}td .f{display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:20px;cursor:pointer;color:var(--accent);text-decoration:underline;font-size:13px}td .f input{position:absolute;opacity:0;width:1px;height:1px}
+.ac{width:58px;min-height:36px;border:1px solid var(--line);border-radius:6px;text-align:center;background:var(--card)}
+td input.bad{box-shadow:inset 0 0 0 2px #d03b3b}
+.plot{flex:1;min-height:0;position:relative}
+.plot svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{fill:var(--ink2);font-size:12px}
+svg .lb{fill:var(--ink)}
+.note{font-size:13px;color:var(--ink2);margin:0}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--card);font-size:13px;padding:4px 8px;border-radius:5px;display:none;z-index:5}
+@media(max-width:800px){
+ body{padding:8px;gap:6px}
+ header p{display:none}.bar{gap:4px;font-size:13px}.bar button,.bar select{padding:4px 6px}
+ .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.tabs button{padding:4px 2px;font-size:13px}
+ main{display:flex}section{flex:1;display:none}section.on{display:flex}
+ th,td{font-size:13px}td input{font-size:16px}
+}
+</style>
+</head>
+<body>
+<header><h1>탄산 칼슘 양에 따른 반응속도 기록장</h1><p>Pico의 CSV를 불러오거나 pH를 입력하면 반응속도가 계산됩니다. 값은 이 기기에만 저장됩니다.</p></header>
+<div class="bar">
+ <select id="g" aria-label="조 또는 선행 자료"></select>
+ <label>구간 <select id="a" aria-label="시작 시간"></select> ~ <select id="b" aria-label="끝 시간"></select></label>
+ <label>식초 산도 <input class="ac" id="ac" inputmode="decimal" aria-label="식초 산도 퍼센트"> %</label>
+ <button id="csv">CSV 저장</button><button id="clr">이 조 지우기</button>
+</div>
+<div class="tabs" role="tablist"></div>
+<main>
+ <section data-t="pH 입력" class="on"><h2 id="t1"></h2><table id="in"></table><p class="note" id="msg" role="status"></p></section>
+ <section data-t="그래프 1"><h2>그래프 1. 시간에 따른 pH</h2><div class="plot" id="p1"></div></section>
+ <section data-t="속도 표"><h2>초기 반응속도(mmol/분)</h2><table id="out"></table><p class="note" id="n2"></p></section>
+ <section data-t="그래프 2"><h2 id="t4"></h2><div class="plot" id="p2"></div></section>
+</main>
+<div id="tip"></div>
+<script>
+const M=[0,.5,1,1.5,2],T=[0,30,60,90,120,180,300],KEY='eggshell-ph-v2',KA=1.75e-5,$=i=>document.getElementById(i);
+// 선행 실험: 「달걀 껍데기의 중화 효과 탐구」 발표 자료 8~10쪽 대조군(0 g)과 C 조건(1.0 g, 0.1~0.3 mm) (Pico 2 W 측정, 1분 간격)
+const PRE={names:['0 g','1.0 g'],full:['0 g','1.0 g'],temp:[20.86,21.57],T:[0,60,120,180,300,420,600],
+ ph:[[2.89,2.89,2.91,2.90,2.90,2.89,2.90,2.90,2.89,2.90,2.89],[2.93,3.10,3.31,3.31,3.34,3.33,3.35,3.36,3.48,3.50,3.57]]};
+const cell=()=>({p:T.map(()=>''),r:null,off:60}),team=()=>M.map(cell);
+let S={g:0,a:0,b:120,ac:'6',d:[0,1,2,3,4].map(team)};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.d&&o.d.length===5)S=o}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const num=(v,lo,hi)=>{v=String(v).trim();if(v==='')return null;const n=Number(v);return isFinite(n)&&n>=lo&&n<=hi?n:NaN};
+const acid=()=>{const v=num(S.ac,1,15);return v===null||isNaN(v)?6:v};
+// 산도(g/100 mL) 식초 20 mL + 물 180 mL. 전하 균형: 2[Ca2+] + [H+] = [CH3COO-]
+const N=(ph,ac)=>{const C=ac*10/60.05*.1,h=10**-ph;return 100*(C*KA/(KA+h)-h)};
+const pre=()=>S.g===5;
+function pts(g,j){if(g===5)return PRE.ph[j].map((v,i)=>[i*60,v,null]);const c=S.d[g][j];
+ if(c.r)return c.r.map(q=>[q[0]-c.off,q[1],q[2]]);
+ return T.map((t,i)=>[t,num(c.p[i],0,14),null]).filter(q=>q[1]!==null&&!isNaN(q[1]))}
+function fit(p){const n=p.length;if(n<2)return null;const x=p.reduce((s,q)=>s+q[0],0)/n,y=p.reduce((s,q)=>s+q[1],0)/n,d=p.reduce((s,q)=>s+(q[0]-x)**2,0);
+ if(!d)return null;const k=p.reduce((s,q)=>s+(q[0]-x)*(q[1]-y),0)/d;return{k,c:y-k*x}}
+const rate=(g,j)=>{const ac=g===5?6:acid(),f=fit(pts(g,j).filter(q=>q[0]>=S.a&&q[0]<=S.b).map(q=>[q[0]/60,N(q[1],ac)]));return f?f.k:null};
+const mean=j=>{const v=[0,1,2,3,4].map(g=>rate(g,j)).filter(x=>x!==null);return v.length?v.reduce((a,b)=>a+b)/v.length:null};
+const f3=v=>v===null?'':(Math.abs(v)<5e-4?0:v).toFixed(3);
+const near=(p,t)=>{let b=null;p.forEach(q=>{if(Math.abs(q[0]-t)<=4&&(!b||Math.abs(q[0]-t)<Math.abs(b[0]-t)))b=q});return b};
+const esc=v=>String(v).replace(/[^0-9.\-]/g,'');
+function build(){
+ $('g').innerHTML=[0,1,2,3,4].map(i=>`<option value="${i}" ${i===S.g?'selected':''}>${i+1}조</option>`).join('')+`<option value="5" ${pre()?'selected':''}>선행 자료</option>`;
+ $('a').innerHTML=T.slice(0,-1).map(t=>`<option value="${t}" ${t===S.a?'selected':''}>${t}초</option>`).join('');
+ $('b').innerHTML=T.slice(1).map(t=>`<option value="${t}" ${t===S.b?'selected':''}>${t}초</option>`).join('');
+ $('ac').value=pre()?'6':esc(S.ac);$('ac').disabled=pre();$('clr').disabled=pre();
+ $('t1').textContent=pre()?'선행 실험의 pH(입자 0.1~0.3 mm)':`${S.g+1}조의 pH`;
+ let h='';
+ if(pre()){h='<tr><th>시간</th>'+PRE.full.map(n=>`<th>${n}</th>`).join('')+'</tr>'+PRE.T.map(t=>`<tr><th>${t}초</th>`+PRE.ph.map(r=>`<td>${r[t/60].toFixed(2)}</td>`).join('')+'</tr>').join('')+'<tr><th>평균 수온</th>'+PRE.temp.map(t=>`<td>${t.toFixed(2)} ℃</td>`).join('')+'</tr>'}
+ else{const D=S.d[S.g];
+  h='<tr><th>시간</th>'+M.map(m=>`<th>${m.toFixed(1)} g</th>`).join('')+'</tr><tr><th>CSV</th>'+D.map((c,j)=>`<td><label class="f">${c.r?'바꾸기':'불러오기'}<input type="file" accept=".csv,text/csv,text/plain" data-f="${j}" aria-label="${M[j]} g CSV 불러오기"></label></td>`).join('')+'</tr>'
+  +'<tr><th>넣은 시각(초)</th>'+D.map((c,j)=>c.r?`<td><input inputmode="decimal" data-o="${j}" value="${esc(c.off)}" aria-label="${M[j]} g 넣은 시각"></td>`:'<td class="off">–</td>').join('')+'</tr>'
+  +T.map((t,i)=>`<tr><th>${t}초</th>`+D.map((c,j)=>{if(c.r){const q=near(pts(S.g,j),t);return`<td>${q?q[1].toFixed(2):'–'}</td>`}return`<td><input inputmode="decimal" data-m="${j}" data-i="${i}" value="${esc(c.p[i])}" aria-label="${M[j]} g, ${t}초 pH"></td>`}).join('')+'</tr>').join('')
+  +'<tr><th>평균 수온</th>'+D.map((c,j)=>{const v=pts(S.g,j).filter(q=>q[0]>=0&&q[0]<=300&&q[2]!==null).map(q=>q[2]);return`<td>${v.length?(v.reduce((a,b)=>a+b)/v.length).toFixed(1):'–'}</td>`}).join('')+'</tr>'}
+ $('in').innerHTML=h;draw()}
+function draw(m){
+ let bad=false;document.querySelectorAll('#in input[data-m]').forEach(e=>{const x=Number.isNaN(num(e.value,0,14));e.classList.toggle('bad',x);bad=bad||x});
+ $('msg').textContent=m||(bad?'pH는 0부터 14까지의 수로 입력하세요. 붉은 칸은 계산에서 빠집니다.':pre()?'자료: 「달걀 껍데기의 중화 효과 탐구」 발표 자료 8~10쪽의 대조군과 C 조건. 한 번씩 측정했습니다.':'기록을 시작하고 60초에 껍데기를 넣었다면 넣은 시각은 60입니다.');
+ if(pre())$('out').innerHTML='<tr><th>질량</th><th>평균 수온</th><th>반응속도</th></tr>'+PRE.full.map((n,j)=>`<tr><th>${n}</th><td>${PRE.temp[j].toFixed(2)} ℃</td><td><b>${f3(rate(5,j))}</b></td></tr>`).join('');
+ else $('out').innerHTML='<tr><th>질량</th>'+[1,2,3,4,5].map(i=>`<th>${i}조</th>`).join('')+'<th>평균</th><th>평균÷g</th></tr>'+M.map((m,j)=>{const a=mean(j);return`<tr><th>${m.toFixed(1)} g</th>`+[0,1,2,3,4].map(g=>`<td>${f3(rate(g,j))}</td>`).join('')+`<td><b>${f3(a)}</b></td><td>${m?f3(a===null?null:a/m):'–'}</td></tr>`}).join('');
+ $('n2').textContent='pH를 반응한 탄산 칼슘의 양으로 바꾼 뒤, 고른 구간에서 직선의 기울기를 구한 값입니다.';
+ $('t4').textContent='그래프 2. 탄산 칼슘의 양에 따른 초기 반응속도';
+ g1();g2()}
+function nice(v){const p=10**Math.floor(Math.log10(v)),q=v/p;return(q<=1?1:q<=2?2:q<=5?5:10)*p}
+function frame(el,xt,xm,y0,y1,ys,dg,xl,yl){
+ const W=el.clientWidth,H=el.clientHeight,L=46,R=64,U=28,B=36;if(W<80||H<80)return null;
+ const X=v=>L+v/xm*(W-L-R),Y=v=>H-B-(v-y0)/(y1-y0)*(H-U-B);let s='';
+ for(let i=0;i<=Math.round((y1-y0)/ys);i++){const v=y0+i*ys;s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v.toFixed(dg)}</text>`}
+ xt.forEach(q=>s+=`<text x="${X(q[0])}" y="${H-B+16}" text-anchor="middle">${q[1]}</text>`);
+ s+=`<line x1="${L}" x2="${W-R}" y1="${Y(y0)}" y2="${Y(y0)}" stroke="var(--ink2)"/><text x="${(L+W-R)/2}" y="${H-3}" text-anchor="middle">${xl}</text><text x="4" y="12">${yl}</text>`;
+ return{W,H,L,X,Y,s}}
+const wrap=(f,s)=>`<svg viewBox="0 0 ${f.W} ${f.H}" role="img">${f.s}${s}</svg>`;
+const dot=(x,y,c,t,r=4)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="var(--card)" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="13" fill="transparent" data-tip="${t}"/>`;
+function g1(){const el=$('p1'),n=pre()?2:5,xm=pre()?600:300,all=[];
+ for(let j=0;j<n;j++)all.push(pts(S.g,j).filter(q=>q[0]>=0&&q[0]<=xm));
+ const v=all.flat().map(q=>q[1]),lo=v.length?Math.floor(Math.min(...v)*5-.01)/5:2.8,hi=v.length?Math.max(lo+.4,Math.ceil(Math.max(...v)*5+.01)/5):3.6,ys=hi-lo>2?.5:.2;
+ const y1=lo+Math.ceil((hi-lo)/ys-1e-6)*ys,f=frame(el,[0,1,2,3,4,5].map(i=>[i*xm/5,i*xm/5]),xm,lo,y1,ys,1,'껍데기를 넣은 뒤 시간(초)','pH');if(!f)return;
+ let s=`<rect x="${f.X(S.a)}" y="${f.Y(y1)}" width="${f.X(S.b)-f.X(S.a)}" height="${f.Y(lo)-f.Y(y1)}" fill="var(--soft)" opacity=".55"/>`,lab=[];
+ all.forEach((p,j)=>{if(!p.length)return;const c=`var(--m${pre()&&j?j+1:j})`,nm=pre()?PRE.names[j]:M[j].toFixed(1)+' g';
+  s+=`<polyline fill="none" stroke="${c}" stroke-width="2" points="${p.map(q=>f.X(q[0])+','+f.Y(q[1])).join(' ')}"/>`;
+  const few=p.length<=12;s+=p.map(q=>few?dot(f.X(q[0]),f.Y(q[1]),c,`${nm}, ${q[0]}초: pH ${q[1].toFixed(2)}`):`<circle cx="${f.X(q[0])}" cy="${f.Y(q[1])}" r="7" fill="transparent" data-tip="${nm}, ${Math.round(q[0])}초: pH ${q[1].toFixed(2)}"/>`).join('');
+  const e=p[p.length-1];lab.push({x:f.X(e[0])+8,y:f.Y(e[1])+4,t:nm})});
+ lab.sort((a,b)=>b.y-a.y);for(let i=1;i<lab.length;i++)if(lab[i-1].y-lab[i].y<13)lab[i].y=lab[i-1].y-13;
+ s+=lab.map(l=>`<text class="lb" x="${l.x}" y="${l.y}">${l.t}</text>`).join('');
+ if(!lab.length)s+=`<text x="${f.W/2}" y="${f.H/2}" text-anchor="middle">CSV를 불러오거나 pH를 입력하세요.</text>`;
+ el.innerHTML=wrap(f,s)}
+function g2(){const el=$('p2'),ref=rate(5,1);let raw=[],av;
+ if(pre())av=PRE.names.map((n,j)=>[j+.5,rate(5,j),PRE.full[j]]).filter(q=>q[1]!==null);
+ else{M.forEach((m,j)=>[0,1,2,3,4].forEach(g=>{const k=rate(g,j);if(k!==null)raw.push([m,k])}));av=M.map((m,j)=>[m,mean(j),m.toFixed(1)+' g 평균']).filter(q=>q[1]!==null)}
+ const mx=Math.max(.05,ref||0,...raw.map(q=>q[1]),...av.map(q=>q[1])),st=nice(mx/4),y1=Math.ceil(mx/st-1e-9)*st,dg=Math.max(0,-Math.floor(Math.log10(st)+1e-9));
+ const f=frame(el,pre()?PRE.full.map((n,j)=>[j+.5,n]):M.map(m=>[m,m.toFixed(1)]),pre()?2:2,0,y1,st,dg,'달걀 껍데기 질량(g)','초기 반응속도(mmol/분)');if(!f)return;
+ const y=v=>f.Y(Math.max(0,v));let s='';
+ if(pre()){s=av.map(q=>{const w=Math.min(48,f.X(1)-f.X(0)-16),x=f.X(q[0]),h=f.Y(0)-y(q[1]);return`<rect x="${x-w/2}" y="${y(q[1])}" width="${w}" height="${Math.max(1,h)}" rx="${Math.min(4,h/2)}" fill="var(--m2)" data-tip="${q[2]}: ${f3(q[1])} mmol/분"/><text class="lb" x="${x}" y="${y(q[1])-6}" text-anchor="middle">${f3(q[1])}</text>`}).join('')}
+ else{const l=fit(av);if(l&&av.length>2){const a=av[0][0],b=av[av.length-1][0],c=x=>Math.max(0,l.k*x+l.c);s+=`<line x1="${f.X(a)}" y1="${f.Y(c(a))}" x2="${f.X(b)}" y2="${f.Y(c(b))}" stroke="var(--m2)" stroke-width="2"/>`}
+  s+=raw.map(q=>`<circle cx="${f.X(q[0])}" cy="${y(q[1])}" r="3.5" fill="none" stroke="var(--ink2)"/>`).join('')+av.map(q=>dot(f.X(q[0]),y(q[1]),'var(--m2)',`${q[2]}: ${f3(q[1])} mmol/분`,5)).join('');
+  if(ref!==null){const x=f.X(1),z=y(ref);s+=`<path d="M${x-5} ${z-5}l10 10m0 -10l-10 10" stroke="var(--ink)" stroke-width="2"/><circle cx="${x}" cy="${z}" r="9" fill="transparent" data-tip="선행 실험 1.0 g: ${f3(ref)} mmol/분"/>`}
+  s+=`<text x="${f.W-4}" y="12" text-anchor="end"><tspan fill="var(--m2)">●</tspan> 평균 ○ 각 조 × 선행 1.0 g</text>`}
+ el.innerHTML=wrap(f,s)}
+function parse(txt){const L=txt.replace(/^\ufeff/,'').split(/\r?\n/).filter(x=>x.trim());if(!L.length)return null;const h=L[0].toLowerCase().split(',').map(x=>x.trim());
+ const it=h.findIndex(x=>x==='time'||x.includes('시간')),ip=h.findIndex(x=>x==='ph'),ic=h.findIndex(x=>x.startsWith('temp')||x.includes('수온'));if(it<0||ip<0)return null;
+ const sec=v=>{v=v.trim();const m=v.match(/^(\d+)-(\d+)-(\d+)[ T](\d+):(\d+):(\d+)/);return m?Date.UTC(m[1],m[2]-1,m[3],m[4],m[5],m[6])/1000:v===''?NaN:Number(v.replace(/^\+/,''))};
+ const r=L.slice(1).map(x=>x.split(',')).map(c=>[sec(c[it]||''),(c[ip]||'').trim()===''?NaN:Number(c[ip]),ic<0||!(c[ic]||'').trim()||!isFinite(c[ic])?null:Number(c[ic])]).filter(q=>isFinite(q[0])&&isFinite(q[1]));
+ if(r.length<2)return null;const z=r[0][0];return r.map(q=>[q[0]-z,q[1],q[2]])}
+$('in').addEventListener('change',async e=>{const d=e.target.dataset;if(d.f!==undefined&&e.target.files[0]){let r=null;try{r=parse(await e.target.files[0].text())}catch(x){}
+  if(!r){draw('CSV를 읽지 못했습니다. 첫 줄에 time, ph 열이 있는 Pico 기록 파일인지 확인하세요.');return}
+  if(r.some((q,i)=>i&&q[0]<r[i-1][0])){draw('기록 중간에 시간이 되돌아갔습니다. 보드가 다시 켜진 파일입니다. 한 조건만 담긴 파일을 불러오세요.');return}
+  const c=S.d[S.g][d.f];c.r=r;c.off=60;save();build()}
+ if(d.o!==undefined){const v=num(e.target.value,0,100000);if(v!==null&&!isNaN(v))S.d[S.g][d.o].off=v;save();build()}});
+$('in').addEventListener('input',e=>{const d=e.target.dataset;if(d.m===undefined)return;S.d[S.g][d.m].p[d.i]=e.target.value;save();draw()});
+$('in').addEventListener('keydown',e=>{const d=e.target.dataset;if(e.key!=='Enter'||d.m===undefined)return;let i=+d.i+1,m=+d.m;if(i>=T.length){i=0;m++}const n=document.querySelector(`#in input[data-m="${m}"][data-i="${i}"]`);if(n){n.focus();n.select()}});
+$('g').onchange=e=>{S.g=+e.target.value;save();build()};
+$('a').onchange=e=>{S.a=+e.target.value;if(S.b<=S.a)S.b=T[T.indexOf(S.a)+1];save();build()};
+$('b').onchange=e=>{S.b=+e.target.value;if(S.a>=S.b)S.a=T[T.indexOf(S.b)-1];save();build()};
+$('ac').oninput=e=>{S.ac=e.target.value;const x=num(S.ac,1,15);e.target.style.borderColor=x===null||isNaN(x)?'#d03b3b':'';save();draw(x===null||isNaN(x)?'산도는 1부터 15까지의 수로 입력하세요. 지금은 6%로 계산합니다.':'')};
+let arm=0;$('clr').onclick=e=>{const b=e.target;if(Date.now()-arm<3000){arm=0;S.d[S.g]=team();save();build();b.textContent='이 조 지우기'}else{arm=Date.now();b.textContent='한 번 더 누르면 지움';setTimeout(()=>b.textContent='이 조 지우기',3000)}};
+$('csv').onclick=()=>{const r=[['구분','질량',...T.map(t=>t+'초 pH'),`속도 ${S.a}~${S.b}초(mmol/분)`]];
+ const row=(n,g,j,c)=>{const p=pts(g,j);if(!p.length)return;const k=rate(g,j);r.push([n,c,...T.map(t=>{const q=near(p,t);return q?q[1]:''}),k===null?'':k.toFixed(4)])};
+ PRE.full.forEach((n,j)=>row('선행',5,j,n));for(let g=0;g<5;g++)M.forEach((m,j)=>row(g+1+'조',g,j,m+' g'));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+r.map(x=>x.join(',')).join('\r\n')],{type:'text/csv'}));a.download='달걀껍데기_반응속도_pH.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+const secs=[...document.querySelectorAll('section')],tb=document.querySelector('.tabs');
+tb.innerHTML=secs.map((s,i)=>`<button role="tab" data-i="${i}" aria-selected="${!i}">${s.dataset.t}</button>`).join('');
+tb.onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;secs.forEach((s,k)=>s.classList.toggle('on',k==i));[...tb.children].forEach((b,k)=>b.setAttribute('aria-selected',k==i));draw()};
+const tip=$('tip');const show=e=>{const t=e.target.dataset&&e.target.dataset.tip;if(!t){tip.style.display='none';return}tip.textContent=t;tip.style.display='block';tip.style.left=Math.min(e.clientX+12,innerWidth-tip.offsetWidth-6)+'px';tip.style.top=(e.clientY-34)+'px'};
+document.addEventListener('pointermove',show);document.addEventListener('pointerdown',show);
+addEventListener('resize',draw);build();
+</script>
+</body>
+</html>
